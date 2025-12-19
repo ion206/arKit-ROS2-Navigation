@@ -1,0 +1,26 @@
+export ROS_DISTRO_SIM_TIME=true
+ros2 run rtabmap_viz rtabmap_viz     --ros-args     -p subscribe_rgbd:=true     -p odom_frame_id:="odom"     -p frame_id:="base_link"     -r rgbd_image:=/rgbd_image/compressed -p use_sim_time:=true
+
+
+ros2 run rtabmap_slam rtabmap     --ros-args     -p use_sim_time:=true     -p subscribe_depth:=true     -p subscribe_rgb:=true     -p subscribe_odom:=true   -p frame_id:=base_link  -r rgb/image:=/arkit/Image/image_raw     -r depth/image:=/arkit/Image/depth_raw     -r rgb/camera_info:=/arkit/depth/camera_info -r odom:=/arkit/Odometry/camera_odom  -p "Grid/FromDepth:='true'" -p "Reg/Force3DoF:='true'" -p "Grid/RangeMax:='5.0'" -p "Grid/CellSize:='0.05'" -p "Grid/FromDepth:='true'" -p "Grid/RayTracing:='true'"  -p "Reg/Force3DoF:='true'" -p "Rtabmap/DetectionRate:='2.0'"
+
+ros2 launch arkit_slam/launch/arkitAdapter.launch.py
+
+
+ros2 launch rosbridge_server rosbridge_websocket_launch.xml
+
+
+random commands I ran:
+ros2 run camera_info_manager camera_info_publisher     --ros-args     -p "frame_id:=camera_depth_frame"     -p "width:=480"     -p "height:=360"     -p "k:=[360.93, 0.0, 238.43, 0.0, 360.93, 182.25, 0.0, 0.0, 1.0]"     -p "p:=[360.93, 0.0, 238.43, 0.0, 0.0, 360.93, 182.25, 0.0, 0.0, 0.0, 1.0, 0.0]"     -r camera_info:=/arkit/camera_info_fixed
+
+
+
+
+
+nmcli con modify "Wired connection 1" ipv4.addresses 192.168.1.5/24 ipv4.method manual
+nmcli con up "Wired connection 1"
+
+
+ros2 run rtabmap_sync rgbd_sync     --ros-args     -p use_sim_time:=true     -p subscribe_depth:=true     -p subscribe_rgb:=true     -p approx_sync:=true     -p "queue_size:=100"     -r rgb/image:=/arkit/Image/image_raw     -r depth/image:=/arkit/Image/depth_raw     -r rgb/camera_info:=/arkit/depth/camera_infoFAKe     -r rgbd_image:=/rtabmap/rgbd_imag
+
+sudo apt install -y ros-humble-rosbridge-server
